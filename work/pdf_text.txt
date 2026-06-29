@@ -1,0 +1,199 @@
+pages 9
+
+--- PAGE 1 ---
+1- Introdução
+Este trabalho, no contexto da Engenharia de Software, tem como foco o desenvolvimento
+de uma plataforma web distribuída voltada para a intermediação de prestação de serviços,
+com ênfase na construção de uma arquitetura estruturada, funcional e eficiente. O objetivo
+do projeto é oferecer uma aplicação que conecte prestadores de serviços e clientes de
+forma prática, segura e intuitiva, permitindo a contratação de profissionais de diferentes
+áreas, como eletricistas, encanadores, designers, entre outros.
+O sistema proposto tem como finalidade facilitar o processo de busca, contratação e
+avaliação de serviços, promovendo uma experiência acessível e confiável para ambas as
+partes. Além disso, a aplicação busca proporcionar maior visibilidade aos prestadores de
+serviços, permitindo que divulguem suas habilidades e ampliem suas oportunidades de
+trabalho.
+O desenvolvimento do sistema segue os princípios fundamentais da Engenharia de
+Software, como a definição clara de requisitos, modelagem adequada, preocupação com a
+qualidade do produto final e adoção de boas práticas de projeto e implementação. Também
+são considerados aspectos como escalabilidade, segurança, desempenho, usabilidade e
+manutenibilidade, garantindo que o sistema seja robusto e preparado para futuras
+expansões.
+Este documento apresenta a especificação de requisitos do sistema, incluindo requisitos
+funcionais e não funcionais, bem como a elaboração de casos de uso e a modelagem por
+meio de diagramas. Também serão incluídos protótipos de interface e a disponibilização do
+código-fonte do projeto em repositório público no GitHub.
+2- Requisitos
+● Requisitos Funcionais
+○ Cadastro e autenticação de usuários:
+■ O sistema deve permitir que novos usuários realizem cadastro informando dados
+pessoais, como nome, e-mail, telefone e senha;
+■ O sistema deve permitir a autenticação de usuários já cadastrados;
+■ O sistema deve permitir a recuperação de senha em caso de esquecimento;
+■ O sistema deve permitir diferentes perfis de acesso, sendo cliente, prestador de serviço e
+administrador.
+○ Gerenciamento de perfil:
+■ O usuário deve poder visualizar e editar suas informações pessoais;
+--- PAGE 2 ---
+■ O prestador de serviço deve poder cadastrar informações profissionais, como
+especialidade, descrição, experiência e área de atuação;
+■ O sistema deve permitir o upload de foto de perfil.
+○ Cadastro e gerenciamento de serviços:
+■ O prestador deve poder cadastrar serviços oferecidos;
+■ O prestador deve poder editar ou remover serviços cadastrados;
+■ Cada serviço deve conter título, descrição, categoria, preço estimado e disponibilidade.
+○ Busca e filtragem de serviços:
+■ O sistema deve permitir que clientes busquem serviços por categoria;
+■ O sistema deve permitir busca por localização;
+■ O sistema deve permitir filtros por avaliação média, faixa de preço e disponibilidade.
+○ Solicitação e contratação de serviços:
+■ O cliente deve poder solicitar a contratação de um serviço;
+■ O prestador deve poder aceitar ou recusar solicitações;
+■ O sistema deve permitir o acompanhamento do status da solicitação.
+○ Comunicação entre usuários:
+■ O sistema deve disponibilizar um chat para comunicação entre cliente e prestador;
+■ O sistema deve registrar o histórico de mensagens.
+○ Sistema de avaliações:
+■ O cliente deve poder avaliar o serviço realizado;
+■ O cliente deve poder atribuir nota ao prestador;
+■ O cliente deve poder adicionar comentários à avaliação;
+■ O sistema deve exibir avaliações públicas no perfil do prestador.
+○ Histórico de serviços:
+■ O cliente deve poder visualizar o histórico de serviços contratados;
+■ O prestador deve poder visualizar o histórico de serviços realizados.
+○ Pagamento:
+--- PAGE 3 ---
+■ O sistema deve permitir a simulação de pagamento pelo serviço contratado;
+■ O sistema deve registrar o status do pagamento.
+○ Administração do sistema:
+■ O administrador deve poder gerenciar usuários cadastrados;
+■ O administrador deve poder monitorar serviços cadastrados;
+■ O administrador deve poder suspender contas em caso de irregularidades.
+● Requisitos Não Funcionais
+○ Desempenho:
+■ O sistema deve carregar as telas principais em menos de 2 segundos;
+■ O sistema deve suportar múltiplos acessos simultâneos sem perda significativa de
+desempenho.
+○ Segurança:
+■ O sistema deve criptografar as senhas dos usuários no banco de dados;
+■ O sistema deve implementar autenticação segura;
+■ A aplicação deve ser protegida contra ataques comuns.
+○ Usabilidade:
+■ O sistema deve possuir interface intuitiva e de fácil navegação;
+■ A aplicação deve proporcionar boa experiência para usuários com diferentes níveis de
+familiaridade tecnológica.
+○ Compatibilidade:
+■ O sistema deve ser responsivo;
+■ O sistema deve ser compatível com desktops, tablets e smartphones;
+■ O sistema deve funcionar nos principais navegadores.
+○ Escalabilidade:
+■ O sistema deve suportar crescimento no número de usuários e serviços cadastrados sem
+perda significativa de desempenho.
+○ Manutenibilidade:
+--- PAGE 4 ---
+■ O código-fonte deve ser modular e organizado;
+■ O sistema deve facilitar futuras atualizações e expansões funcionais.
+○ Disponibilidade:
+■ O sistema deve garantir funcionamento contínuo no formato 24/7.
+○ Confiabilidade:
+■ O sistema deve garantir integridade e consistência das informações armazenadas;
+■ O sistema deve minimizar falhas durante operações críticas, como autenticação,
+contratação e pagamento.
+3 - Diagramas
+--- PAGE 5 ---
+Caso de Uso 1: Cadastrar-se
+Ator: Cliente / Prestador de Serviço
+Descrição: Permite ao usuário criar uma nova conta informando seus dados
+pessoais e credenciais de acesso.
+Dados: Nome, e-mail, telefone, senha, tipo de conta
+Estímulo: Preenchimento do formulário de cadastro e envio da solicitação.
+Resposta: Confirmação de cadastro bem-sucedido ou mensagem de erro caso o
+e-mail já esteja cadastrado.
+Comentários: O sistema deve validar se o e-mail já está registrado antes de concluir o
+cadastro.
+Caso de Uso 2: Autenticar-se
+Ator: Cliente / Prestador de Serviço / Administrador
+Descrição: Permite ao usuário acessar o sistema informando credenciais
+previamente cadastradas.
+Dados: E-mail, senha
+Estímulo: Preenchimento do formulário de login e envio da solicitação.
+Resposta: Acesso concedido ou mensagem de erro em caso de credenciais
+inválidas.
+Comentários: O sistema deve validar os dados de login e aplicar medidas de
+segurança contra acessos indevidos
+Caso de Uso 3: Buscar Serviços
+Ator: Cliente
+Descrição: Permite ao cliente pesquisar serviços disponíveis na plataforma.
+Dados: Categoria, localização, palavra-chave
+Estímulo: Inserção dos critérios de busca e solicitação da pesquisa.
+Resposta: Exibição da lista de serviços encontrados.
+Comentários: A busca deve ser rápida e apresentar resultados organizados e
+paginados quando necessário
+--- PAGE 6 ---
+Caso de Uso 4: Filtrar Serviços
+Ator: Cliente
+Descrição: Permite refinar resultados por critérios específicos.
+Dados: Faixa de preço, avaliação média, disponibilidade
+Estímulo: Seleção dos filtros desejados.
+Resposta: Atualização automática dos resultados filtrados.
+Comentários: Os filtros devem ser aplicados dinamicamente para melhor experiência
+Caso de Uso 5: Solicitar Serviço
+Ator: Cliente
+Descrição: Permite solicitar a contratação de um serviço.
+Dados: Serviço selecionado, data, horário, observações
+Estímulo: Clique na opção “Solicitar Serviço”.
+Resposta: Solicitação enviada ao prestador.
+Comentários: A solicitação ficará pendente até aceite ou recusa.
+Caso de Uso 6: Conversar com Prestador
+Ator: Cliente
+Descrição: Permite troca de mensagens entre cliente e prestador.
+Dados: Texto da mensagem
+Estímulo: Envio da mensagem via chat.
+Resposta: Mensagem enviada e registrada no histórico.
+Comentários: O sistema deve armazenar o histórico de mensagens.
+Caso de Uso 7: Realizar Pagamento
+Ator: Cliente
+Descrição: Permite efetuar o pagamento pelo serviço contratado.
+Dados: Valor, método de pagamento
+--- PAGE 7 ---
+Estímulo: Confirmação da operação.
+Resposta: Pagamento processado ou mensagem de erro.
+Comentários: As transações devem ser registradas com segurança.
+Caso de Uso 8: Avaliar Serviço
+Ator: Cliente
+Descrição: Permite avaliar o serviço prestado e deixar comentários.
+Dados: Nota, comentário
+Estímulo: Preenchimento da avaliação após conclusão do serviço.
+Resposta: Avaliação registrada com sucesso.
+Comentários: Apenas clientes que contrataram o serviço podem avaliá-lo.
+Caso de Uso 9: Cadastrar Serviços
+Ator: Prestador de Serviço
+Descrição: Permite cadastrar novos serviços ofertados.
+Dados: Título, descrição, categoria, preço, disponibilidade
+Estímulo: Preenchimento do formulário de cadastro.
+Resposta: Serviço cadastrado com sucesso.
+Comentários: Todos os campos obrigatórios devem ser validados
+Caso de Uso 10: Gerenciar Serviços
+Ator: Prestador de Serviço
+Descrição: Permite editar ou remover serviços cadastrados.
+Dados: Dados atualizados do serviço
+Estímulo: Seleção da ação desejada.
+Resposta: Atualização ou exclusão realizada com sucesso.
+--- PAGE 8 ---
+Comentários: Alterações devem ser refletidas imediatamente.
+Caso de Uso 11: Aceitar ou Recusar Solicitações
+Ator: Prestador de Serviço
+Descrição: Permite responder solicitações recebidas.
+Dados: Status da solicitação
+Estímulo: Escolha entre aceitar ou recusar.
+Resposta: Atualização do status da solicitação.
+Comentários: O cliente deve ser notificado automaticamente
+Caso de Uso 12: Visualizar Avaliações
+Ator: Prestador de Serviço
+Descrição: Permite consultar avaliações recebidas.
+Dados: Histórico de avaliações
+Estímulo: Acesso à área de avaliações.
+Resposta: Exibição das notas e comentários.
+Comentários: As avaliações devem ser organizadas cronologicamente.
+--- PAGE 9 ---
+Diagrama de classes
